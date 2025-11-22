@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Performance Predictor</title>
+
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: linear-gradient(135deg, #4b79a1, #283e51);
+        height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.12);
+        padding: 30px;
+        width: 380px;
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 24px;
+        color: #f3f3f3;
+      }
+
+      label {
+        font-weight: 600;
+        margin-top: 10px;
+        display: block;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        background: #00c6ff;
+        border: none;
+        color: #fff;
+        font-size: 17px;
+        font-weight: bold;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #009ec2;
+      }
+
+      .result-box {
+        margin-top: 20px;
+        padding: 15px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        text-align: center;
+        font-size: 18px;
+      }
+
+      .grade {
+        font-size: 22px;
+        font-weight: bold;
+        margin-top: 7px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h2>Student Performance Predictor</h2>
+
+      <form method="POST" action="/">
+        <label>Hours Studied</label>
+        <input type="number" name="hours" required />
+
+        <label>Previous Scores</label>
+        <input type="number" name="prev_scores" required />
+
+        <label>Sleep Hours</label>
+        <input type="number" name="sleep" required />
+
+        <label>Number of Past Test Papers</label>
+        <input type="number" name="prep" required />
+
+        <label>Extracurricular Activities</label>
+        <select name="extracurricular">
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if prediction %}
+      <div class="result-box">
+        <div>Predicted Score: <strong>{{ prediction }}</strong></div>
+        <div class="grade">Grade: {{ grade }}</div>
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
